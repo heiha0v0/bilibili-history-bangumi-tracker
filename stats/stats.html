@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="no-referrer">
+  <title>影视与番剧完播打卡统计 · B站历史与打卡插件</title>
+  <link rel="stylesheet" href="stats.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <div class="topbar-brand">
+        <img src="../icons/icon48.png" alt="Logo" class="topbar-logo">
+        <div>
+          <h1 class="topbar-title">影视与番剧完播打卡</h1>
+          <p class="topbar-desc">覆盖番剧、国创、电影、电视剧、纪录片与综艺正片 · 自动适配电影跳过谢幕与分段续看</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button type="button" id="btn-sync-history" class="btn btn-primary">同步 B站历史补录</button>
+        <button type="button" id="btn-settings" class="btn btn-outline">完播规则</button>
+        <button type="button" id="btn-export" class="btn btn-outline">导出</button>
+        <button type="button" id="btn-import" class="btn btn-outline">导入</button>
+        <input type="file" id="import-file-input" accept="application/json,.json" hidden>
+      </div>
+    </header>
+
+    <section class="kpi-grid" aria-label="统计总览">
+      <div class="kpi-card">
+        <div class="kpi-label">总完播打卡次数</div>
+        <div class="kpi-value is-accent" id="stat-total-logs">0</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">已看作品部数</div>
+        <div class="kpi-value" id="stat-total-seasons">0</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">累计独立集数</div>
+        <div class="kpi-value" id="stat-total-episodes">0</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">本月完播次数</div>
+        <div class="kpi-value is-sub-accent" id="stat-month-logs">0</div>
+      </div>
+    </section>
+
+    <section class="toolbar">
+      <div class="view-tabs" role="tablist">
+        <button type="button" class="view-tab is-active" data-view="timeline" role="tab" aria-selected="true">
+          时间线视图
+        </button>
+        <button type="button" class="view-tab" data-view="series" role="tab" aria-selected="false">
+          作品聚合视图
+        </button>
+      </div>
+
+      <div class="toolbar-controls">
+        <div class="search-box">
+          <input type="search" id="search-input" placeholder="搜索片名、集名、类型或 ep_id…">
+        </div>
+        <select id="series-sort-select" class="sort-select" style="display:none;" aria-label="聚合排序方式">
+          <option value="recent">按最近观看排序</option>
+          <option value="count">按总刷剧次数排序</option>
+          <option value="title">按片名排序</option>
+        </select>
+        <button type="button" id="btn-clear-all" class="btn btn-danger-ghost">清空</button>
+      </div>
+    </section>
+
+    <section class="type-filter-bar" id="type-filter-bar" aria-label="按内容类型筛选"></section>
+
+    <main id="content-area" class="content-area"></main>
+  </div>
+
+  <!-- History Backfill Sync Modal -->
+  <div id="sync-modal" class="modal-backdrop" hidden>
+    <div class="modal-dialog modal-lg" role="dialog" aria-modal="true" aria-labelledby="sync-modal-title">
+      <div class="modal-head">
+        <div>
+          <h2 id="sync-modal-title">从 B站历史记录补录以前看过的影视与番剧</h2>
+          <p class="modal-sub">自动识别电影提前关闭谢幕（如进度 ≥ 82% 或剩余 ≤ 10 分钟），不会因未触发 B站「已看完」而漏记</p>
+        </div>
+        <button type="button" class="modal-close" data-close="sync-modal" aria-label="关闭">×</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="sync-config-grid">
+          <label class="sync-field">
+            <span>扫描范围</span>
+            <select id="sync-max-pages" class="select-input">
+              <option value="10">最近 10 页（约 300 条）</option>
+              <option value="30" selected>最近 30 页（约 900 条，推荐）</option>
+              <option value="60">最近 60 页（约 1800 条）</option>
+              <option value="150">尽可能扫描全部云端历史</option>
+            </select>
+          </label>
+          <label class="sync-field">
+            <span>电影/长片谢幕容差</span>
+            <select id="sync-movie-credits" class="select-input">
+              <option value="300">剩余 ≤ 5 分钟 / 进度 ≥ 85%</option>
+              <option value="600" selected>剩余 ≤ 10 分钟 / 进度 ≥ 82%（推荐）</option>
+              <option value="900">剩余 ≤ 15 分钟 / 进度 ≥ 80%</option>
+              <option value="1200">剩余 ≤ 20 分钟 / 进度 ≥ 78%</option>
+            </select>
+          </label>
+          <label class="sync-field">
+            <span>番剧/剧集片尾容差</span>
+            <select id="sync-ep-ed" class="select-input">
+              <option value="120">剩余 ≤ 2 分钟 / 进度 ≥ 88%</option>
+              <option value="150" selected>剩余 ≤ 2.5 分钟 / 进度 ≥ 85%（推荐）</option>
+              <option value="240">剩余 ≤ 4 分钟 / 进度 ≥ 80%</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="sync-action-row">
+          <div class="sync-status-wrap">
+            <div id="sync-status-text" class="sync-status-text">点击「开始扫描」读取你已登录 B站账号的云端观看历史（防风控节流，可随时停止）。</div>
+            <div class="sync-progress-track" id="sync-progress-track" hidden>
+              <div class="sync-progress-fill" id="sync-progress-fill"></div>
+            </div>
+          </div>
+          <div class="sync-btns">
+            <button type="button" id="btn-start-sync" class="btn btn-primary">开始扫描</button>
+            <button type="button" id="btn-stop-sync" class="btn btn-outline" hidden>停止扫描</button>
+          </div>
+        </div>
+
+        <div id="sync-preview-toolbar" class="sync-preview-toolbar" hidden>
+          <span id="sync-preview-summary" class="sync-preview-summary"></span>
+          <div class="sync-preview-tools">
+            <button type="button" id="btn-sync-select-qualified" class="link-btn">全选达标项</button>
+            <button type="button" id="btn-sync-select-all" class="link-btn">全部勾选</button>
+            <button type="button" id="btn-sync-select-none" class="link-btn">取消全选</button>
+          </div>
+        </div>
+
+        <div id="sync-results-list" class="sync-results-list">
+          <div class="sync-placeholder">扫描完成后，这里会列出找到的电影、番剧、电视剧、纪录片与综艺记录，可勾选微调后一键补录。</div>
+        </div>
+      </div>
+
+      <div class="modal-foot">
+        <span class="modal-foot-note">提示：B站云端历史通常保留最近约 3 个月；同一集 10 分钟内记录会自动去重。</span>
+        <div class="modal-foot-right">
+          <button type="button" class="btn btn-outline" data-close="sync-modal">关闭</button>
+          <button type="button" id="btn-commit-sync" class="btn btn-primary" disabled>补录选中项 (0)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div id="settings-modal" class="modal-backdrop" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="settings-modal-title">
+      <div class="modal-head">
+        <h2 id="settings-modal-title">完播判定规则设置</h2>
+        <button type="button" class="modal-close" data-close="settings-modal" aria-label="关闭">×</button>
+      </div>
+
+      <form id="settings-form" class="modal-body">
+        <div class="settings-section">
+          <div class="settings-section-title">常规剧集（番剧 / 国创 / 电视剧 / 纪录片 / 综艺）</div>
+
+          <div class="form-row">
+            <div class="form-label-row">
+              <label for="input-watch-ratio">有效观看时长门槛</label>
+              <span class="value-badge" id="label-watch-ratio">80%</span>
+            </div>
+            <input type="range" id="input-watch-ratio" min="10" max="100" step="5" value="80">
+          </div>
+
+          <div class="form-row">
+            <div class="form-label-row">
+              <label for="input-progress-ratio">触达进度门槛</label>
+              <span class="value-badge" id="label-progress-ratio">90%</span>
+            </div>
+            <input type="range" id="input-progress-ratio" min="50" max="100" step="5" value="90">
+          </div>
+
+          <div class="form-row form-inline-row">
+            <label for="input-remaining-sec">片尾跳过容差（剩余秒数，短片 &lt; 180 秒自动禁用）</label>
+            <div class="inline-input-wrap">
+              <input type="number" id="input-remaining-sec" min="0" max="600" step="10" value="120" class="number-input">
+              <span class="unit-label" id="label-remaining-sec">秒</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="settings-section">
+          <div class="settings-section-title">电影与长片（电影或总时长 ≥ 60 分钟，适配不看片尾谢幕）</div>
+
+          <div class="form-row">
+            <div class="form-label-row">
+              <label for="input-movie-watch-ratio">电影有效观看时长门槛</label>
+              <span class="value-badge" id="label-movie-watch-ratio">78%</span>
+            </div>
+            <input type="range" id="input-movie-watch-ratio" min="10" max="100" step="2" value="78">
+          </div>
+
+          <div class="form-row">
+            <div class="form-label-row">
+              <label for="input-movie-progress-ratio">电影触达进度门槛</label>
+              <span class="value-badge" id="label-movie-progress-ratio">85%</span>
+            </div>
+            <input type="range" id="input-movie-progress-ratio" min="50" max="100" step="1" value="85">
+          </div>
+
+          <div class="form-row form-inline-row">
+            <label for="input-movie-remaining-sec">电影谢幕容差（默认 600 秒 = 10 分钟，且至少保留片长 12%）</label>
+            <div class="inline-input-wrap">
+              <input type="number" id="input-movie-remaining-sec" min="60" max="1800" step="60" value="600" class="number-input">
+              <span class="unit-label" id="label-movie-remaining-sec">秒（10 分钟）</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-row checkbox-row">
+          <label class="checkbox-label">
+            <input type="checkbox" id="input-ignore-non-main" checked>
+            <span>自动排除非正片（PV / 预告 / 花絮 / 宣传片）</span>
+          </label>
+          <p class="form-hint">已开启分段续看记忆：同一部电影分多次打开观看时，会自动累加有效观看时长，完播打卡后自动清零。</p>
+        </div>
+
+        <div class="modal-foot">
+          <button type="button" id="btn-reset-settings" class="btn btn-outline">恢复默认</button>
+          <div class="modal-foot-right">
+            <button type="button" class="btn btn-outline" data-close="settings-modal">取消</button>
+            <button type="submit" class="btn btn-primary">保存设置</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Import Mode Modal -->
+  <div id="import-modal" class="modal-backdrop" hidden>
+    <div class="modal-dialog modal-sm" role="dialog" aria-modal="true" aria-labelledby="import-modal-title">
+      <div class="modal-head">
+        <h2 id="import-modal-title">导入 JSON 备份</h2>
+        <button type="button" class="modal-close" data-close="import-modal" aria-label="关闭">×</button>
+      </div>
+      <div class="modal-body">
+        <p id="import-summary-text" class="import-summary"></p>
+        <div class="radio-group">
+          <label class="radio-card">
+            <input type="radio" name="import-mode" value="merge" checked>
+            <div>
+              <strong>合并导入（推荐）</strong>
+              <p>保留当前记录，按 log_id 自动去重并追加新记录。</p>
+            </div>
+          </label>
+          <label class="radio-card">
+            <input type="radio" name="import-mode" value="overwrite">
+            <div>
+              <strong>覆盖导入</strong>
+              <p>清空现有全部打卡记录，完全替换为备份文件内容。</p>
+            </div>
+          </label>
+        </div>
+        <label class="checkbox-label import-settings-check" id="import-settings-wrap">
+          <input type="checkbox" id="import-include-settings" checked>
+          <span>同时导入备份中的阈值设置</span>
+        </label>
+      </div>
+      <div class="modal-foot">
+        <span></span>
+        <div class="modal-foot-right">
+          <button type="button" class="btn btn-outline" data-close="import-modal">取消</button>
+          <button type="button" id="btn-confirm-import" class="btn btn-primary">确认导入</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script src="../shared/constants.js"></script>
+  <script src="stats.js"></script>
+</body>
+</html>

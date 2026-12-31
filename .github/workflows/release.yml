@@ -1,0 +1,63 @@
+name: Build & Publish Extension Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build store-ready ZIP package
+        run: |
+          python3 - <<'PY'
+          import json, os, zipfile
+
+          with open("manifest.json", "r", encoding="utf-8") as f:
+              version = json.load(f)["version"]
+
+          os.makedirs("release", exist_ok=True)
+          zip_name = f"bilibili-history-tracker-v{version}.zip"
+          zip_path = os.path.join("release", zip_name)
+
+          include_files = ["manifest.json"]
+          include_dirs = ["icons", "shared", "background", "content", "popup", "stats"]
+
+          with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as zf:
+              for rel in include_files:
+                  zf.write(rel, arcname=rel)
+              for d in include_dirs:
+                  for cur, _, files in os.walk(d):
+                      for fn in sorted(files):
+                          if fn.startswith("."):
+                              continue
+                          full = os.path.join(cur, fn)
+                          arc = os.path.relpath(full, ".").replace(os.sep, "/")
+                          zf.write(full, arcname=arc)
+
+          with zipfile.ZipFile(zip_path, "r") as zf:
+              assert zf.testzip() is None
+              assert "manifest.json" in zf.namelist()
+          print(f"Built {zip_path}")
+          PY
+
+      - name: Create GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if gh release view "${GITHUB_REF_NAME}" >/dev/null 2>&1; then
+            gh release upload "${GITHUB_REF_NAME}" release/*.zip --clobber
+          else
+            gh release create "${GITHUB_REF_NAME}" release/*.zip \
+              --title "${GITHUB_REF_NAME}" \
+              --generate-notes
+          fi

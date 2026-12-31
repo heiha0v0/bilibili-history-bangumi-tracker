@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="no-referrer">
+  <title>B站历史与影视打卡</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-root">
+    <header class="popup-header">
+      <div class="popup-brand">
+        <img src="../icons/icon48.png" alt="Logo" class="popup-logo">
+        <div>
+          <h1 class="popup-title">B站历史与影视打卡</h1>
+          <p class="popup-subtitle">无感历史分类 · 影视与番剧完播计数</p>
+        </div>
+      </div>
+    </header>
+
+    <section class="popup-kpis">
+      <div class="kpi-box">
+        <div class="kpi-value" id="kpi-total">0</div>
+        <div class="kpi-label">总打卡次数</div>
+      </div>
+      <div class="kpi-box">
+        <div class="kpi-value" id="kpi-series">0</div>
+        <div class="kpi-label">已看作品</div>
+      </div>
+      <div class="kpi-box">
+        <div class="kpi-value" id="kpi-month">0</div>
+        <div class="kpi-label">本月完播</div>
+      </div>
+    </section>
+
+    <section class="popup-recent">
+      <div class="section-head">
+        <span>最近完播打卡</span>
+      </div>
+      <div id="recent-list" class="recent-list">
+        <div class="empty-tip">暂无完播记录，可打开统计页一键补录以前看过的历史~</div>
+      </div>
+    </section>
+
+    <footer class="popup-actions">
+      <button type="button" id="btn-open-stats" class="btn-primary">打开统计与补录</button>
+      <button type="button" id="btn-open-history" class="btn-secondary">前往 B站历史记录</button>
+    </footer>
+  </div>
+
+  <script src="../shared/constants.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
