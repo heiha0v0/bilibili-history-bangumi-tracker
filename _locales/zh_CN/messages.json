@@ -1,0 +1,14 @@
+{
+  "extName": {
+    "message": "B站历史记录分类与影视番剧打卡",
+    "description": "扩展名称"
+  },
+  "extShortName": {
+    "message": "B站历史与打卡",
+    "description": "扩展简称"
+  },
+  "extDescription": {
+    "message": "在B站历史记录页无感分类过滤普通视频、番剧动漫与影视综，并自动记录番剧、国创、电影、电视剧、纪录片与综艺正片的每次完播时间。",
+    "description": "扩展简介"
+  }
+}

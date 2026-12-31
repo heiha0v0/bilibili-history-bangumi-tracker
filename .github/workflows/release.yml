@@ -29,7 +29,7 @@ jobs:
           zip_path = os.path.join("release", zip_name)
 
           include_files = ["manifest.json"]
-          include_dirs = ["icons", "shared", "background", "content", "popup", "stats"]
+          include_dirs = ["_locales", "icons", "shared", "background", "content", "popup", "stats"]
 
           with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as zf:
               for rel in include_files:
