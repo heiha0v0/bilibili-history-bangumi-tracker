@@ -10,8 +10,7 @@ export default defineConfig({
   base: SITE_BASE,
   lang: 'zh-CN',
   title: 'B站历史分类与完播记录',
-  description:
-    '在 B站历史记录页无感分离普通视频、番剧动漫与影视综，自动记录番剧、国创、电影、电视剧、纪录片与综艺的每次完播时刻。',
+  description: '在 B站历史记录页分类筛选普通视频、番剧与影视，自动记录每次完播时间。',
   lastUpdated: true,
   cleanUrls: true,
 
@@ -25,8 +24,7 @@ export default defineConfig({
       'meta',
       {
         property: 'og:description',
-        content:
-          '纯本地运行、零数据上传的 B站历史记录四分类筛选与全类型影视番剧完播打卡浏览器扩展。'
+        content: '把 B站历史记录里的视频、番剧和影视分开看，自动记录每次完播时间。'
       }
     ],
     [
@@ -43,35 +41,19 @@ export default defineConfig({
     siteTitle: 'B站历史分类与完播记录',
 
     nav: [
-      { text: '首页', link: '/' },
       { text: '安装说明', link: '/guide/install' },
       { text: '使用指南', link: '/guide/introduction' },
-      { text: '完播规则', link: '/guide/rules' },
       { text: '常见问题', link: '/guide/qa' },
-      { text: 'Edge 扩展商店', link: EDGE_STORE_URL }
+      { text: 'Edge 商店', link: EDGE_STORE_URL }
     ],
 
     sidebar: {
       '/guide/': [
         {
-          text: '快速上手',
           items: [
             { text: '安装说明', link: '/guide/install' },
-            { text: '功能与使用指南', link: '/guide/introduction' }
-          ]
-        },
-        {
-          text: '核心机制',
-          items: [
-            { text: '完播判定与电影谢幕规则', link: '/guide/rules' },
-            { text: '云端历史补录与数据备份', link: '/guide/backfill' }
-          ]
-        },
-        {
-          text: '帮助与合规',
-          items: [
-            { text: '常见问题', link: '/guide/qa' },
-            { text: '隐私与安全声明', link: '/guide/privacy' }
+            { text: '使用指南', link: '/guide/introduction' },
+            { text: '常见问题', link: '/guide/qa' }
           ]
         }
       ]
@@ -79,29 +61,8 @@ export default defineConfig({
 
     socialLinks: [{ icon: 'github', link: GITHUB_REPO_URL }],
 
-    search: {
-      provider: 'local',
-      options: {
-        translations: {
-          button: {
-            buttonText: '搜索文档',
-            buttonAriaLabel: '搜索文档'
-          },
-          modal: {
-            noResultsText: '未找到相关内容',
-            resetButtonTitle: '清除搜索条件',
-            footer: {
-              selectText: '选择',
-              navigateText: '切换',
-              closeText: '关闭'
-            }
-          }
-        }
-      }
-    },
-
     outline: {
-      label: '本页目录',
+      label: '目录',
       level: [2, 3]
     },
 
@@ -115,14 +76,13 @@ export default defineConfig({
     },
 
     returnToTopLabel: '回到顶部',
-    sidebarMenuLabel: '文档目录',
-    darkModeSwitchLabel: '外观主题',
+    sidebarMenuLabel: '菜单',
+    darkModeSwitchLabel: '外观',
     lightModeSwitchTitle: '切换到浅色模式',
     darkModeSwitchTitle: '切换到深色模式',
 
     footer: {
-      message:
-        '纯原生 Manifest V3 · 100% 本地运行零上传 · 基于 MIT 协议开源',
+      message: '纯本地运行，不上传任何数据 · MIT 开源',
       copyright: 'Copyright © 2026-present heiha0v0'
     }
   }
