@@ -1,8 +1,16 @@
-# Build & release artifacts (upload .zip to GitHub Releases instead of committing binaries)
+# Build & release artifacts
 release/
 *.zip
 *.crx
 *.pem
+
+# VitePress website dependencies & build output
+docs/node_modules/
+docs/.vitepress/dist/
+docs/.vitepress/cache/
+
+# Raw store submission screenshots (published web assets live under docs/public/)
+图库/
 
 # OS & editor files
 .DS_Store
