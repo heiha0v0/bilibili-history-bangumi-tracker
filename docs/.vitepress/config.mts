@@ -82,7 +82,8 @@ export default defineConfig({
     darkModeSwitchTitle: '切换到深色模式',
 
     footer: {
-      message: '纯本地运行，不上传任何数据 · MIT 开源',
+      message:
+        '纯本地运行，不上传任何数据 · <a href="https://github.com/heiha0v0/bilibili-history-bangumi-tracker" target="_blank" rel="noopener">为我打星 ⭐</a> · 问题反馈：<a href="mailto:jinxingshuo123@outlook.com">jinxingshuo123@outlook.com</a>',
       copyright: 'Copyright © 2026-present heiha0v0'
     }
   }

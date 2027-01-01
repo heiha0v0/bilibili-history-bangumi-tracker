@@ -22,6 +22,9 @@ hero:
     - theme: alt
       text: 使用指南
       link: /guide/introduction
+    - theme: alt
+      text: ⭐ 为我打星
+      link: https://github.com/heiha0v0/bilibili-history-bangumi-tracker
 
 features:
   - icon: 🗂️
@@ -70,5 +73,18 @@ const showcases = [
       <h3>{{ item.title }}</h3>
       <p>{{ item.desc }}</p>
     </div>
+  </div>
+</div>
+
+<div class="home-support">
+  <div class="support-item">
+    <span>⭐ 觉得好用？欢迎在</span>
+    <a href="https://github.com/heiha0v0/bilibili-history-bangumi-tracker" target="_blank" rel="noopener noreferrer">GitHub 点个 Star</a>
+    <span>或前往</span>
+    <a href="https://microsoftedge.microsoft.com/addons/detail/b%E7%AB%99%E5%8E%86%E5%8F%B2%E5%88%86%E7%B1%BB%E4%B8%8E%E5%AE%8C%E6%92%AD%E8%AE%B0%E5%BD%95/lflanbcpmnlkfoembkggodeohdnephkk" target="_blank" rel="noopener noreferrer">Edge 商店打五星好评</a>
+  </div>
+  <div class="support-item">
+    <span>📧 问题反馈邮箱：</span>
+    <a href="mailto:jinxingshuo123@outlook.com">jinxingshuo123@outlook.com</a>
   </div>
 </div>

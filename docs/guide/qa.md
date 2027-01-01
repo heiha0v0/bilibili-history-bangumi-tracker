@@ -22,4 +22,7 @@
 
 ### 遇到问题怎么反馈？
 
-可以在 [GitHub Issues](https://github.com/heiha0v0/bilibili-history-bangumi-tracker/issues) 留言反馈。
+- 发送邮件至：[jinxingshuo123@outlook.com](mailto:jinxingshuo123@outlook.com)
+- 或在 [GitHub Issues](https://github.com/heiha0v0/bilibili-history-bangumi-tracker/issues) 留言反馈
+
+如果这个插件帮到了你，欢迎去 [GitHub 点个 Star ⭐](https://github.com/heiha0v0/bilibili-history-bangumi-tracker) 或在 [Edge 商店打五星好评](https://microsoftedge.microsoft.com/addons/detail/b%E7%AB%99%E5%8E%86%E5%8F%B2%E5%88%86%E7%B1%BB%E4%B8%8E%E5%AE%8C%E6%92%AD%E8%AE%B0%E5%BD%95/lflanbcpmnlkfoembkggodeohdnephkk)！
