@@ -4,7 +4,7 @@
 
 - 🌐 **官方网站与文档**：[https://heiha0v0.github.io/bilibili-history-bangumi-tracker/](https://heiha0v0.github.io/bilibili-history-bangumi-tracker/)
 - 🧩 **官方扩展商店**：[B站历史分类与完播记录 - Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/b%E7%AB%99%E5%8E%86%E5%8F%B2%E5%88%86%E7%B1%BB%E4%B8%8E%E5%AE%8C%E6%92%AD%E8%AE%B0%E5%BD%95/lflanbcpmnlkfoembkggodeohdnephkk)
-- 📧 **问题反馈邮箱**：[jinxingshuo123@outlook.com](mailto:jinxingshuo123@outlook.com)
+- 📧 **问题反馈邮箱**：[heiha@heiha.work](mailto:heiha@heiha.work)
 
 ---
 

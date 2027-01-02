@@ -85,6 +85,6 @@ const showcases = [
   </div>
   <div class="support-item">
     <span>📧 问题反馈邮箱：</span>
-    <a href="mailto:jinxingshuo123@outlook.com">jinxingshuo123@outlook.com</a>
+    <a href="mailto:heiha@heiha.work">heiha@heiha.work</a>
   </div>
 </div>
